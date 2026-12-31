@@ -1,0 +1,34 @@
+# Builds the Lean proof and runs both programs on GitHub's servers.
+name: check
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Mathlib
+        run: cd lean && lake exe cache get
+      - name: Lean proof
+        run: cd lean && lake build 2>&1 | tee ../lean.log && grep -q 'Build completed successfully' ../lean.log
+      - name: No gaps, standard axioms only
+        run: |
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' lean.log)" = 5
+          test "$(grep -c 'depends on axioms' lean.log)" = 5
+          test -d lean/NonadjacentSwaps
+          if grep -rnwE 'sorry|axiom|native_decide' lean/NonadjacentSwaps lean/NonadjacentSwaps.lean; then exit 1; fi
+      - name: Values from the Lean definitions
+        run: cd lean && lake env lean NonadjacentSwaps/Values.lean > ../values.txt
+      - name: Search, sorting procedure, comparison with Lean
+        run: python3 code/check.py 9 values.txt
+      - name: Second program
+        run: node code/local_check.js 10

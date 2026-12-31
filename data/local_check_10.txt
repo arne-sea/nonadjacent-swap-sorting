@@ -1,0 +1,12 @@
+n=5 all 120 rows pass, largest value 6 at 2 rows
+n=6 all 720 rows pass, largest value 7 at 3 rows
+n=7 all 5040 rows pass, largest value 8 at 8 rows
+n=8 all 40320 rows pass, largest value 9 at 20 rows
+n=9 all 362880 rows pass, largest value 10 at 40 rows
+n=10 all 3628800 rows pass, largest value 11 at 69 rows
+n=11 20000 random rows pass
+n=12 20000 random rows pass
+n=15 20000 random rows pass
+n=20 20000 random rows pass
+n=30 20000 random rows pass
+n=50 20000 random rows pass

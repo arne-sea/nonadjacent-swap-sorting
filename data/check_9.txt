@@ -1,0 +1,19 @@
+n=4, exceptions (row, true, formula): [('1 3 2 4', 5, 3), ('4 3 2 1', 6, 4)]
+n=5 rows=120 deviations=0 largest distance=6 reached by 2 rows
+n=6 rows=720 deviations=0 largest distance=7 reached by 3 rows
+n=7 rows=5040 deviations=0 largest distance=8 reached by 8 rows
+n=8 rows=40320 deviations=0 largest distance=9 reached by 20 rows
+n=9 rows=362880 deviations=0 largest distance=10 reached by 40 rows
+n=5 sorting procedure correct for all rows
+n=6 sorting procedure correct for all rows
+n=7 sorting procedure correct for all rows
+n=8 sorting procedure correct for 1000 random rows
+n=9 sorting procedure correct for 1000 random rows
+n=10 sorting procedure correct for 1000 random rows
+n=12 sorting procedure correct for 1000 random rows
+n=15 sorting procedure correct for 1000 random rows
+n=20 sorting procedure correct for 1000 random rows
+n=30 sorting procedure correct for 1000 random rows
+n=60 sorting procedure correct for 1000 random rows
+Lean definitions give the true distance for all 840 rows with n = 5 and 6
+all checks passed
